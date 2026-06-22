@@ -1,0 +1,564 @@
+\documentclass[12pt]{article}
+
+% Packages
+\usepackage{newtxtext}
+\usepackage{newtxmath}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{float}
+\usepackage{listings}
+\usepackage{booktabs}
+\usepackage[colorlinks=true, linkcolor=blue, urlcolor=blue, citecolor=blue]{hyperref}
+\usepackage{minted}
+
+\setminted{
+    fontsize=\small,
+    frame=single,
+    breaklines=true,
+    bgcolor=gray!20
+}
+\geometry{margin=1in}
+
+\title{Hypothesis Testing and Contingency table and Linear Regression}
+\author{Sagar Kumar \\ MA24BTECH11020}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+\section{Two-Sided Hypothesis Testing for Mean Salary}
+
+\subsection{Objective}
+
+The objective of this test is to determine whether the average salary in the Employee Salary Prediction dataset is significantly different from a specified hypothesized mean salary.
+
+\subsection{Hypotheses}
+
+Let $\mu$ denote the true mean salary of employees.
+
+\begin{align*}
+H_0 &: \mu = 150000 \\
+H_1 &: \mu \neq 150000
+\end{align*}
+
+This is a two-sided hypothesis test because the alternative hypothesis checks for any difference from the hypothesized mean.
+
+\subsection{Test Statistic}
+
+A one-sample t-test is used since the population standard deviation is unknown.  
+The test statistic is given by:
+
+\[
+t = \frac{\bar{x} - \mu_0}{s / \sqrt{n}}
+\]
+
+where:
+
+\begin{itemize}
+\item $\bar{x}$ = sample mean salary
+\item $\mu_0$ = hypothesized mean salary
+\item $s$ = sample standard deviation
+\item $n$ = sample size
+\end{itemize}
+
+\subsection{Significance Level}
+
+The level of significance used for this test is:
+
+\[
+\alpha = 0.05
+\]
+
+\subsection{Dataset Information}
+
+This dataset contains structured information related to employee profiles and job character-
+istics used for salary prediction and analysis.
+we are using only salary column. you can found this data here
+\href{https://www.kaggle.com/datasets/algozee/employee-salary-prediction-dataset?resource=download}{Kaggle: Employee Salary Prediction Dataset}.
+
+
+Population size : 250000
+
+Sample size: 200
+
+\subsection{Result :}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{result_1.png}
+\caption{Result of Two sided hypothesis Testing of A dataset.}
+\end{figure}
+
+\subsection{Conclusion}
+
+Since the p-value (0.3024) is greater than the significance level ($\alpha = 0.05$), we fail to reject the null hypothesis.
+
+Therefore, there is not sufficient statistical evidence to conclude that the mean salary is significantly different from the hypothesized mean salary of 150000 at the 5\% significance level.
+
+\newpage
+
+\section{Left-Tailed Hypothesis Testing for Mean Battery Power}
+
+\subsection{Objective}
+
+The objective of this test is to determine whether the average battery power of mobile phones in the Mobile Price Classification dataset is significantly less than a specified hypothesized mean value.
+
+\subsection{Dataset Information}
+
+This dataset contains specifications of mobile phones from various companies. 
+The Mobile Price Classification dataset from Kaggle was used for analysis. 
+For this hypothesis test, only the \texttt{battery\_power} variable was considered.
+\href{https://www.kaggle.com/datasets/iabhishekofficial/mobile-price-classification?select=test.csv}{Mobile Price Classification by kaggle}
+
+Population size: 2000
+
+Sample size: 200
+
+\subsection{Hypotheses}
+
+Let $\mu$ denote the true mean battery power of mobile phones.
+
+\begin{align*}
+H_0 &: \mu \geq 1200 \\
+H_1 &: \mu < 1200
+\end{align*}
+
+This is a left-tailed hypothesis test because the alternative hypothesis checks whether the mean battery power is less than the hypothesized value.
+
+\subsection{Test Statistic}
+
+A one-sample t-test is used since the population standard deviation is unknown. 
+The test statistic is given by:
+
+\[
+t = \frac{\bar{x} - \mu_0}{s / \sqrt{n}}
+\]
+
+
+\subsection{Significance Level}
+
+The level of significance used for this test is:
+
+\[
+\alpha = 0.05
+\]
+
+\subsection{Sample Results}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{result_2.png}
+\caption{Result of Left sided hypothesis Testing of A dataset.}
+\end{figure}
+The following results were obtained from the sample:
+
+
+
+\subsection{Conclusion}
+
+Since the p-value (0.9998) is greater than the significance level ($\alpha = 0.05$), we fail to reject the null hypothesis.
+
+There is not sufficient statistical evidence to conclude that the mean battery power of mobile phones is significantly less than the hypothesized mean value of 1200 at the 5\% significance level.
+
+\newpage
+
+\section{Right-Tailed Hypothesis Testing for Mean Account Balance}
+
+\subsection{Objective}
+
+The objective of this test is to determine whether the average account balance of customers in the Bank Customer Churn dataset is significantly greater than a specified hypothesized mean value.
+
+\subsection{Dataset Information}
+
+This dataset contains account information for customers of a European bank used to analyze customer churn behavior. 
+For this hypothesis test, only the \texttt{Balance} variable was considered.
+
+You can find the data here  \href{https://www.kaggle.com/datasets/abbas829/bank-customer-churn}{Bank Customer Churn by kaggle}
+
+Population size: 10000
+
+Sample size: 200
+
+\subsection{Hypotheses}
+
+Let $\mu$ denote the true mean account balance of customers.
+
+\begin{align*}
+H_0 &: \mu \leq 75000 \\
+H_1 &: \mu > 75000
+\end{align*}
+
+This is a right-tailed hypothesis test because the alternative hypothesis checks whether the mean account balance is greater than the hypothesized value.
+
+\subsection{Test Statistic}
+
+A one-sample t-test is used since the population standard deviation is unknown. 
+The test statistic is given by:
+
+\[
+t = \frac{\bar{x} - \mu_0}{s / \sqrt{n}}
+\]
+
+
+\subsection{Significance Level}
+
+\[
+\alpha = 0.05
+\]
+
+\subsection{Sample Results}
+The following results were obtained from the sample:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{result_3.png}
+\caption{Result of Right-sided hypothesis testing on Bank Churn dataset.}
+\end{figure}
+
+\subsection{Conclusion}
+Since the p-value (0.0327) is less than the significance level ($\alpha = 0.05$), we reject the null hypothesis.
+
+There is sufficient statistical evidence to conclude that the mean account balance of customers is significantly greater than the hypothesized mean value of 75000 at the 5\% significance level.
+
+\newpage
+
+\section{Contingency Table Method Using Student Performance Dataset}
+
+\subsection{Objective}
+
+The objective of this analysis is to determine whether student academic performance is dependent on internet access using the contingency table method (Chi-square test of independence).
+
+\subsection{Dataset Information}
+
+This dataset contains academic and demographic information about students, including their study habits, attendance, and final grades.
+you can found the dataset here:
+\href{https://www.kaggle.com/datasets/kundanbedmutha/student-performance-dataset/data}{Studnet Performance Dataset}
+
+For this analysis, the following variables were used:
+
+\begin{itemize}
+\item \textbf{Internet Access}  - (yes or no)
+\item \textbf{Student Performance} - categorized as Pass or Fail based on the final grade
+\end{itemize}
+
+Population size: 25000
+
+\subsection{Hypotheses}
+Let the two variables be Internet Access and Student Performance.
+
+\begin{align*}
+H_0 &: \text{Student performance is independent of internet access} \\
+H_1 &: \text{Student performance is dependent on internet access}
+\end{align*}
+
+\subsection{Observed Frequencies}
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Internet Access} & \textbf{Fail} & \textbf{Pass} \\
+\hline
+No  & 1395 & 2378 \\
+Yes & 7232 & 13995 \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Expected Frequencies}
+
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Internet Access} & \textbf{Fail} & \textbf{Pass} \\
+\hline
+No  & 1301.99 & 2471.01 \\
+Yes & 7325.01 & 13901.99 \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Test Statistic}
+
+The Chi-square test statistic is calculated using the formula:
+
+\[
+\chi^2 = \sum \frac{(O - E)^2}{E}
+\]
+
+where:
+
+\begin{itemize}
+\item $O$ = Observed frequency
+\item $E$ = Expected frequency
+\end{itemize}
+
+\subsection{Significance Level}
+
+\[
+\alpha = 0.05
+\]
+
+\subsection{Results}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{result_4.png}
+\caption{Contingency Table Method.}
+\end{figure}
+
+
+\subsection{Conclusion}
+Since the p-value (0.00058558) is less than the significance level ($\alpha = 0.05$), the null hypothesis is rejected.
+There is sufficient statistical evidence to conclude that student academic performance is dependent on internet access at the 5\% significance level.
+
+\newpage
+
+\section{Linear Regression Analysis Using Advertising Dataset}
+
+\subsection{Objective}
+
+The objective of this analysis is to examine the relationship between TV advertising expenditure and product sales using simple linear regression. The goal is to determine whether TV advertising has a significant linear effect on sales.
+
+\subsection{Dataset Information}
+
+The Advertising dataset contains information about advertising expenditures across different media channels and corresponding product sales.
+
+For this analysis, the following variables were used:
+
+\begin{itemize}
+\item \textbf{TV Advertising} : independent variable representing advertising expenditure on television
+\item \textbf{Sales} : dependent variable representing product sales
+\end{itemize}
+You can find the datset here:
+\href{https://www.kaggle.com/datasets/ashydv/advertising-dataset}{Kaggle:Advertising Dataset}
+
+\subsection{Regression Model}
+
+The simple linear regression model is defined as:
+
+\[
+Y = \beta_0 + \beta_1 X
+\]
+
+where:
+
+\begin{itemize}
+\item $Y$ = Sales
+\item $X$ = TV advertising expenditure
+\item $\beta_0$ = Intercept
+\item $\beta_1$ = Slope
+\end{itemize}
+
+\subsection{Result :}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{result_5_result.png}
+\caption{Contingency Table Method.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{result_5_plot.png}
+\caption{Contingency Table Method.}
+\end{figure}
+
+
+\subsection{Estimated Regression Equation}
+Based on the computed results, the estimated regression equation is:
+
+\[
+\text{Sales} = 6.9748 + 0.05546 \times \text{TV}
+\]
+
+\subsection{Interpretation of Coefficients}
+
+\begin{itemize}
+\item The intercept value of 6.9748 represents the expected sales when TV advertising expenditure is zero.
+\item The slope value of 0.05546 indicates that for every one unit increase in TV advertising expenditure, sales increase by approximately 0.055 units on average.
+\end{itemize}
+
+\subsection{Coefficient of Determination }
+
+The coefficient of determination obtained from the regression analysis is:
+
+\[
+R^2 = 0.8122
+\]
+
+This means that approximately 81.22\% of the variation in sales can be explained by the variation in TV advertising expenditure.
+
+\subsection{Hypotheses}
+
+\begin{align*}
+H_0 &: \beta_1 = 0 \quad \text{(No linear relationship between TV advertising and sales)} \\
+H_1 &: \beta_1 \neq 0 \quad \text{(There is a linear relationship between TV advertising and sales)}
+\end{align*}
+
+\subsection{Conclusion}
+
+The regression analysis shows a strong positive linear relationship between TV advertising expenditure and product sales. The high value of $R^2$ indicates that TV advertising is a significant predictor of sales.
+\newpage
+
+\section{Appendix: Python Code}
+\subsection{Question 1:}
+\begin{minted}{python}
+ import pandas as pd
+from scipy.stats import ttest_1samp
+
+data = pd.read_csv("job_salary_prediction_dataset.csv")
+sample = data.sample(n=200, random_state=42)
+salary = sample["salary"]
+
+mu0 = 150000
+
+t_stat, p_value = ttest_1samp(salary, mu0)
+
+print("Sample size:", len(salary))
+print("Mean salary:", salary.mean())
+print("t-statistic:", t_stat)
+print("p-value:", p_value)
+
+alpha = 0.05
+
+if p_value < alpha:
+    print("Reject H0: Mean salary is significantly different")
+else:
+    print("Fail to reject H0: Mean salary is not significantly different")
+\end{minted}
+\newpage
+\subsection{Question 2:} 
+\begin{minted}{python}
+ import pandas as pd
+from scipy.stats import ttest_1samp
+
+
+data = pd.read_csv("mobile_battery.csv")
+sample = data.sample(n=200, random_state=42)
+battery = sample["battery_power"]
+
+
+mu0 = 1200
+
+t_stat, p_value_two = ttest_1samp(battery, mu0)
+
+p_value_left = p_value_two / 2
+
+
+if t_stat > 0:
+    p_value_left = 1 - p_value_left
+
+print("Sample size:", len(battery))
+print("Mean battery power:", battery.mean())
+print("t-statistic:", t_stat)
+print("Left-tailed p-value:", p_value_left)
+
+alpha = 0.05
+
+if p_value_left < alpha:
+    print("Reject H0: Mean battery power is significantly less")
+else:
+    print("Fail to reject H0: Mean battery power is not significantly less")
+\end{minted}
+\newpage
+\subsection{Question 3:}
+\begin{minted}{python}
+ import pandas as pd
+from scipy.stats import ttest_1samp
+
+data = pd.read_csv("Bank_Churn.csv")
+
+sample = data.sample(n=200, random_state=42)
+
+balance = sample["Balance"]
+
+mu0 = 75000
+
+t_stat, p_value_two = ttest_1samp(balance, mu0)
+
+p_value_right = p_value_two / 2
+
+if t_stat < 0:
+    p_value_right = 1 - p_value_right
+
+print("Sample size:", len(balance))
+print("Mean balance:", balance.mean())
+print("t-statistic:", t_stat)
+print("Right-tailed p-value:", p_value_right)
+
+alpha = 0.05
+
+if p_value_right < alpha:
+    print("Reject H0: Mean balance is significantly greater")
+else:
+    print("Fail to reject H0: Mean balance is not significantly greater")
+\end{minted}
+\newpage
+\subsection{Question 4:}
+\begin{minted}{python}
+ import pandas as pd
+from scipy.stats import chi2_contingency
+
+data = pd.read_csv("Student_Performance.csv")
+
+data["pass"] = data["final_grade"].apply(
+    lambda x: "Pass" if x in ["a", "b", "c", "d"] else "Fail"
+)
+
+table = pd.crosstab(data["internet_access"], data["pass"])
+
+chi2, p, dof, expected = chi2_contingency(table)
+
+expected_table = pd.DataFrame(
+    expected,
+    index=table.index,
+    columns=table.columns
+)
+
+print("\nObserved Frequencies:")
+print(table)
+
+print("\nExpected Frequencies:")
+print(expected_table)
+
+print("\nChi-square statistic:", chi2)
+print("p-value:", p)
+print("Degrees of freedom:", dof)
+\end{minted}
+\newpage
+\subsection{Question 5:}
+\begin{minted}{python}
+ import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+data = pd.read_csv("advertising.csv")
+
+X = data["TV"]
+Y = data["Sales"]
+
+slope, intercept = np.polyfit(X, Y, 1)
+
+Y_pred = slope * X + intercept
+
+SS_total = ((Y - Y.mean())**2).sum()
+SS_residual = ((Y - Y_pred)**2).sum()
+
+R_squared = 1 - (SS_residual / SS_total)
+
+print("Intercept:", intercept)
+print("Slope:", slope)
+print("R-squared:", R_squared)
+
+plt.scatter(X, Y)
+plt.plot(X, Y_pred)
+plt.xlabel("TV Advertising")
+plt.ylabel("Sales")
+plt.title("Linear Regression: TV vs Sales")
+plt.show()
+\end{minted}
+
+
+
+\end{document}

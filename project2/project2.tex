@@ -1,0 +1,510 @@
+\documentclass[12pt]{article}
+
+% Packages
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{float}
+\usepackage{listings}
+\usepackage{booktabs}
+\usepackage[colorlinks=true, linkcolor=blue, urlcolor=blue, citecolor=blue]{hyperref}
+\usepackage{minted}
+
+\setminted{
+    fontsize=\small,
+    frame=single,
+    breaklines=true,
+    bgcolor=gray!10
+}
+\geometry{margin=1in}
+
+\title{Project Report on Sampling Distribution, Point Estimation and Interval Estimation}
+\author{Sagar Kumar \\ MA24BTECH11020}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section*{Introduction}
+
+This project demonstrates the concepts of sampling distribution, point estimation,
+and interval estimation using three different real datasets. Statistical methods
+are applied to analyze the data and interpret the results.
+
+
+\tableofcontents
+
+\newpage
+
+%------------------------------------------------
+\section{Objective}
+\begin{itemize}
+ \item  To study the sampling distribution of the sample mean using repeated 
+random sampling from the dataset.
+\item To estimate the population mean and standard deviation of battery 
+power using the Method of Moments (MOM).
+\item To construct a confidence interval for the population mean.
+\end{itemize}
+
+\section{Method :}
+\subsection{Sampling Distribution:}
+Multiple random samples were taken from the dataset, and the sample 
+mean were calculated for each sample.
+
+
+For each sample, the sample mean was calculated using the formula:
+
+\[
+\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i
+\]
+
+where:
+
+$\bar{x}$ = sample mean  
+
+$n$ = sample size  
+
+$x_i$ = individual observations in the sample
+
+The standard error represents the standard deviation of the sampling 
+distribution of the sample mean.
+
+$$SE = \frac{\sigma}{\sqrt{n}}$$
+
+\subsection{Point Estimation :}
+
+
+We use the Method of Moments (MOM) to estimate the parameters.
+
+First Moment:
+
+\[
+m_1 = E[X] = \mu
+\]
+
+Second Moment:
+
+\[
+m_2 = E[X^2]
+\]
+
+Variance:
+
+\[
+\sigma^2 = m_2 - m_1^2
+\]
+
+Standard deviation:
+
+\[
+\sigma = \sqrt{m_2 - m_1^2}
+\]
+
+\subsection{Interval Estimation :}
+
+A 95\% confidence interval was constructed to estimate the population 
+mean credit score using sample data. Since the population standard 
+deviation is unknown, the t-distribution was used.
+
+The confidence interval for the population mean is given by:
+
+\[
+\bar{x} \pm t_{\alpha/2}
+\left(
+\frac{s}{\sqrt{n}}
+\right)
+\]
+
+where:
+
+\begin{itemize}
+\item $\bar{x}$ = sample mean
+\item $s$ = sample standard deviation
+\item $n$ = sample size
+\item $t_{\alpha/2}$ = critical value from the t-distribution
+\end{itemize}
+
+\newpage 
+
+
+\section{Dataset 1:}
+
+\subsection{Dataset Description}
+This dataset contains structured information related to employee profiles and job characteristics used for salary prediction and analysis.
+
+we are using only salary column.
+you can found this data here \href{https://www.kaggle.com/datasets/algozee/employee-salary-prediction-dataset?resource=download}{Kaggle: Employee Salary Prediction Dataset}.
+
+
+\subsection{Results}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{result1.png}
+\caption{Summary statistics of the sampling process.}
+\end{figure}
+
+
+\subsection{Histogram}
+
+The following histogram shows the distribution of sample means 
+obtained from repeated random samples.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{hist_1.png}
+\caption{Sampling Distribution of Sample Mean}
+\end{figure}
+
+% -- compare population mean with estimation
+% -- interval estimate contain or not 
+% -- sampling distribution with normal curve and CLT
+
+\subsection{Conclusion}
+\begin{enumerate}
+
+\item Repeated sampling was performed from a population of size $250{,}000$ with a sample size of $n=50$, and $500$ samples were generated. The mean of the sample means was approximately $145{,}913.57$, which was very close to the population mean of $145{,}718.08$. This indicates that the sample mean is an unbiased and reliable estimator of the population mean.
+
+\item The histogram of the sampling distribution of sample means showed a bell-shaped pattern that closely resembled a normal distribution. This observation is consistent with the Central Limit Theorem, which states that the distribution of sample means tends toward normality as the sample size increases.
+
+\item Using the sample data, a $95\%$ confidence interval for the population mean was constructed as:
+\[
+(132{,}946.85,\; 157{,}990.03).
+\]
+The population mean falls within this interval, providing further evidence that the estimation method is reliable.
+
+\end{enumerate}
+
+\newpage
+
+%------------------------------------------------
+
+\section{Dataset 2: }
+
+\subsection{Dataset Description}
+This dataset contains specifications of mobile phones from various 
+companies. For point estimation, the \textit{battery\_power} variable 
+from the Mobile Price Classification dataset (Kaggle) was used for 
+analysis. \href{https://www.kaggle.com/datasets/iabhishekofficial/mobile-price-classification?select=test.csv}{Mobile Price Classification by kaggle}
+
+
+
+\subsection{Result}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{result2.png}
+\caption{Summary statistics of the sampling process.}
+\end{figure}
+
+\subsection{Histogram}
+The following histogram shows the distribution of sample means 
+obtained from repeated random samples.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{hist_2.png}
+\caption{Sampling Distribution of Sample Mean}
+\end{figure}
+
+\subsection{Conclusion}
+\begin{enumerate}
+
+\item Repeated sampling was performed from a population of size $1000$ with a sample size of $n=50$, and $500$ samples were generated. The mean of the sample means was approximately $1252.33$, which was very close to the population mean of $1248.51$. This indicates that the sample mean is an unbiased and reliable estimator of the population mean.
+
+\item The histogram of the sampling distribution of sample means showed a bell-shaped pattern that closely resembled a normal distribution. This observation is consistent with the Central Limit Theorem, which states that the distribution of sample means tends toward normality as the sample size increases.
+
+\item Using the sample data, a $95\%$ confidence interval for the population mean was constructed as:
+\[
+(1045.98,\; 1280.82).
+\]
+The population mean falls within this interval, providing further evidence that the estimation method is reliable.
+
+\end{enumerate}
+
+\newpage
+
+%------------------------------------------------
+
+\section{Dataset 3:}
+
+\subsection{Dataset Description}
+This dataset contains account information for 10,000 customers at a 
+European bank, including details on their credit score, balance, 
+products, and whether they have churned. For interval estimation, 
+the CreditScore variable was used to estimate the population mean 
+credit score. You can find the data here  \href{https://www.kaggle.com/datasets/abbas829/bank-customer-churn}{Bank Customer Churn by kaggle}
+
+
+\subsection{Result}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{result3.png}
+\caption{Summary statistics of the sampling process.}
+\end{figure}
+
+\subsection{Histogram}
+The following histogram shows the distribution of sample means 
+obtained from repeated random samples.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{hist_3.png}
+\caption{Sampling Distribution of Sample Mean}
+\end{figure}
+
+
+\subsection{Conclusion}
+\begin{enumerate}
+
+\item Repeated sampling was performed from a population of size $10{,}000$ with a sample size of $n=50$, and $500$ samples were generated. The mean of the sample means was approximately $651.62$, which was very close to the population mean of $650.52$. This indicates that the sample mean is an unbiased and reliable estimator of the population mean.
+
+\item The histogram of the sampling distribution of sample means showed a bell-shaped pattern that closely resembled a normal distribution. This observation is consistent with the Central Limit Theorem, which states that the distribution of sample means tends toward normality as the sample size increases.
+
+\item Using the sample data, a $95\%$ confidence interval for the population mean was constructed as:
+\[
+(621.89,\;676.15).
+\]
+The population mean falls within this interval, providing further evidence that the estimation method is reliable.
+
+\end{enumerate}
+\newpage
+
+%------------------------------------------------
+
+\section {Appendix: Python Code}
+Code of each dataset is similar difference is the only between variable name and column name of datasets.
+
+\subsection{Dataset 1}
+\begin{minted}{python}
+import pandas as pd
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy.stats import t
+
+dataset = pd.read_csv('job_salary_prediction_dataset.csv')
+
+salary = dataset['salary']
+
+population_mean = np.mean(salary)
+population_std = np.std(salary)
+print("Population size ", len(salary))
+print("Population mean : ",population_mean)
+print("Population Standard Deviation" , population_std)
+
+num_samples = 500
+sample_size = 50
+
+sample_means = []
+
+for i in range(num_samples):
+    sample = salary.sample(
+        n=sample_size,
+        replace=True  
+    )
+    mean = sample.mean()
+    sample_means.append(mean)
+
+sample_means = np.array(sample_means)
+
+print("Number of samples:", num_samples)
+print("Sample size:", sample_size)
+print("Mean of sample means:", sample_means.mean())
+print("Standard deviation of sample means:", sample_means.std())
+print("\n")
+
+sample = np.random.choice(salary,size=sample_size)
+m1 = np.mean(sample)
+mu_mom = m1
+m2 = np.mean(sample**2)
+variance_mom = m2 - (m1**2)
+sigma_mom = np.sqrt(variance_mom)
+
+print("Sample size:", len(sample))
+print(f"First Sample Moment (M1): {m1:.2f}")
+print(f"Second Sample Moment (M2): {m2:.2f}")
+print(f"MOM Estimate for Mean (mu): {mu_mom:.2f}")
+print(f"MOM Estimate for Std Dev (sigma): {sigma_mom:.2f}")
+print("\n")
+
+n = len(sample)
+mean = np.mean(sample)
+std = np.std(sample, ddof=1)  # ddof is degree of freedom we have to reduced for 
+# calculate standard deviation which is one here
+confidence = 0.95
+standard_error = std / np.sqrt(n)
+t_critical = t.ppf((1 + confidence) / 2, df=n - 1)
+margin_error = t_critical * standard_error
+lower_bound = mean - margin_error
+upper_bound = mean + margin_error
+
+print("Sample size:", n)
+print("95% Confidence Interval for Mean Credit Score:")
+print("Lower bound:", round(lower_bound, 2))
+print("Upper bound:", round(upper_bound, 2))
+
+# sampling distribution of sample mean 
+plt.hist(sample_means, bins=20, edgecolor='black')
+plt.title("Sampling Distribution of Sample Means")
+plt.xlabel("Sample Mean")
+plt.ylabel("Frequency")
+plt.show() 
+\end{minted}
+
+\newpage
+
+
+\subsection{Dataset 2:}
+\begin{minted}{python}
+ import pandas as pd
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy.stats import t
+
+dataset = pd.read_csv('mobile_battery.csv')
+
+battery_power = dataset['battery_power']
+
+population_mean = np.mean(battery_power)
+population_std = np.std(battery_power)
+print("Population size ", len(battery_power))
+print("Population mean : ",population_mean)
+print("Population Standard Deviation" , population_std)
+
+num_samples = 500
+sample_size = 50
+
+sample_means = []
+
+for i in range(num_samples):
+    sample = battery_power.sample(
+        n=sample_size,
+        replace=True  
+    )
+    mean = sample.mean()
+    sample_means.append(mean)
+
+sample_means = np.array(sample_means)
+
+print("Number of samples:", num_samples)
+print("Sample size:", sample_size)
+print("Mean of sample means:", sample_means.mean())
+print("Standard deviation of sample means:", sample_means.std())
+print("\n")
+
+sample = np.random.choice(battery_power,size=sample_size)
+m1 = np.mean(sample)
+mu_mom = m1
+m2 = np.mean(sample**2)
+variance_mom = m2 - (m1**2)
+sigma_mom = np.sqrt(variance_mom)
+
+print("Sample size:", len(sample))
+print(f"First Sample Moment (M1): {m1:.2f}")
+print(f"Second Sample Moment (M2): {m2:.2f}")
+print(f"MOM Estimate for Mean (mu): {mu_mom:.2f}")
+print(f"MOM Estimate for Std Dev (sigma): {sigma_mom:.2f}")
+print("\n")
+
+n = len(sample)
+mean = np.mean(sample)
+std = np.std(sample, ddof=1)  # ddof is degree of freedom we have to reduced for 
+# calculate standard deviation which is one here
+confidence = 0.95
+standard_error = std / np.sqrt(n)
+t_critical = t.ppf((1 + confidence) / 2, df=n - 1)
+margin_error = t_critical * standard_error
+lower_bound = mean - margin_error
+upper_bound = mean + margin_error
+
+print("Sample size:", n)
+print("95% Confidence Interval for Mean Credit Score:")
+print("Lower bound:", round(lower_bound, 2))
+print("Upper bound:", round(upper_bound, 2))
+
+# sampling distribution of sample mean 
+plt.hist(sample_means, bins=20, edgecolor='black')
+plt.title("Sampling Distribution of Sample Means")
+plt.xlabel("Sample Mean")
+plt.ylabel("Frequency")
+plt.show()
+\end{minted}
+\newpage
+\subsection{Dataset 3:}
+\begin{minted}{python}
+
+import pandas as pd
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy.stats import t
+
+dataset = pd.read_csv('Bank_Churn.csv')
+
+credit_score = dataset['CreditScore']
+
+population_mean = np.mean(credit_score)
+population_std = np.std(credit_score)
+print("Population size ", len(credit_score))
+print("Population mean : ",population_mean)
+print("Population Standard Deviation" , population_std)
+
+num_samples = 500
+sample_size = 50
+
+sample_means = []
+
+for i in range(num_samples):
+    sample = credit_score.sample(
+        n=sample_size,
+        replace=True  
+    )
+    mean = sample.mean()
+    sample_means.append(mean)
+
+sample_means = np.array(sample_means)
+
+print("Number of samples:", num_samples)
+print("Sample size:", sample_size)
+print("Mean of sample means:", sample_means.mean())
+print("Standard deviation of sample means:", sample_means.std())
+print("\n")
+
+sample = np.random.choice(credit_score,size=sample_size)
+m1 = np.mean(sample)
+mu_mom = m1
+m2 = np.mean(sample**2)
+variance_mom = m2 - (m1**2)
+sigma_mom = np.sqrt(variance_mom)
+
+print("Sample size:", len(sample))
+print(f"First Sample Moment (M1): {m1:.2f}")
+print(f"Second Sample Moment (M2): {m2:.2f}")
+print(f"MOM Estimate for Mean (mu): {mu_mom:.2f}")
+print(f"MOM Estimate for Std Dev (sigma): {sigma_mom:.2f}")
+print("\n")
+
+n = len(sample)
+mean = np.mean(sample)
+std = np.std(sample, ddof=1)  # ddof is degree of freedom we have to reduced for 
+# calculate standard deviation which is one here
+confidence = 0.95
+standard_error = std / np.sqrt(n)
+t_critical = t.ppf((1 + confidence) / 2, df=n - 1)
+margin_error = t_critical * standard_error
+lower_bound = mean - margin_error
+upper_bound = mean + margin_error
+
+print("Sample size:", n)
+print("95% Confidence Interval for Mean Credit Score:")
+print("Lower bound:", round(lower_bound, 2))
+print("Upper bound:", round(upper_bound, 2))
+
+# sampling distribution of sample mean 
+plt.hist(sample_means, bins=20, edgecolor='black')
+plt.title("Sampling Distribution of Sample Means")
+plt.xlabel("Sample Mean")
+plt.ylabel("Frequency")
+plt.show()
+\end{minted}
+
+
+\end{document}
